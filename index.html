@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Portfolio de Hery Fanilo Andriamialy, développeur full-stack et ingénieur DevOps à Madagascar. / Portfolio of Hery Fanilo Andriamialy, full-stack developer and DevOps engineer based in Madagascar.">
+<title>Hery Fanilo Andriamialy — Full-Stack &amp; DevOps</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<style>
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root {
+  --bg: #0b0e13;
+  --bg-2: #10151d;
+  --surface: #141a24;
+  --line: #222a37;
+  --fg: #e8ebf1;
+  --muted: #9aa4b6;            /* ~7:1 contrast on --bg */
+  --accent: #78b2ff;
+  --accent-ink: #08111f;
+  --accent-soft: rgba(120, 178, 255, .12);
+  --ok: #5fd39a;
+
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --max: 1080px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --section-y: clamp(56px, 9vw, 96px);
+  --radius: 16px;
+  --radius-lg: 22px;
+  --tap: 44px;
+
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 420px at 85% -80px, rgba(120, 178, 255, .10), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: auto, 56px 56px, 56px 56px;
+  background-repeat: no-repeat, repeat, repeat;
+  color: var(--fg);
+  font: 400 16px/1.65 var(--body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -25%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 16% 22%, rgba(0, 210, 255, .28), transparent 34%),
+    radial-gradient(ellipse at 78% 25%, rgba(132, 72, 255, .27), transparent 33%),
+    radial-gradient(ellipse at 72% 72%, rgba(255, 54, 166, .19), transparent 32%),
+    radial-gradient(ellipse at 24% 82%, rgba(0, 230, 160, .17), transparent 30%),
+    radial-gradient(ellipse at 52% 48%, rgba(52, 112, 255, .15), transparent 38%);
+  background-size: 160% 160%;
+  filter: blur(28px) saturate(1.35);
+  opacity: .9;
+  animation: ambient-drift 20s ease-in-out infinite alternate;
+  will-change: transform, background-position;
+}
+
+@keyframes ambient-drift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+    background-position: 0% 15%;
+  }
+  50% {
+    transform: translate3d(2%, 2%, 0) scale(1.06);
+    background-position: 65% 55%;
+  }
+  100% {
+    transform: translate3d(3%, -2%, 0) scale(1.02);
+    background-position: 100% 85%;
+  }
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* ============================================================
+   Navigation
+   ============================================================ */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11, 14, 19, .86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.nav-inner {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.logo {
+  font: 500 13px var(--mono);
+  color: var(--fg);
+  white-space: nowrap;
+  letter-spacing: .02em;
+}
+.logo b { color: var(--accent); font-weight: 500; }
+
+.links {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+}
+.links a { color: var(--muted); padding-block: 6px; }
+.links a:hover { color: var(--fg); text-decoration: none; }
+
+.lang {
+  display: inline-flex;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.lang button {
+  min-width: 44px;
+  min-height: 36px;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font: 500 12.5px var(--mono);
+  padding: 0 12px;
+  cursor: pointer;
+}
+.lang button:hover { color: var(--fg); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+/* ============================================================
+   Hero
+   ============================================================ */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+  gap: clamp(40px, 7vw, 84px);
+  align-items: center;
+  min-height: min(680px, calc(100svh - 64px));
+  padding-block: clamp(56px, 8vw, 88px) clamp(52px, 7vw, 72px);
+}
+
+.hero-copy { max-width: 650px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(20, 26, 36, .8);
+  font: 400 12.5px var(--mono);
+  color: var(--muted);
+}
+.badge i {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 4px rgba(95, 211, 154, .15);
+}
+
+h1 {
+  font: 800 clamp(42px, 6.7vw, 76px)/.99 var(--display);
+  letter-spacing: -.035em;
+  margin: 24px 0 18px;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+h1 .first { display: block; }
+h1 .last { display: block; color: var(--accent); font-size: .79em; letter-spacing: -.025em; }
+
+.role {
+  font: 500 clamp(18px, 2.4vw, 23px)/1.3 var(--display);
+  margin: 0 0 12px;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 48ch;
+  margin: 0 0 30px;
+  font-size: clamp(16px, 1.7vw, 18px);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: 500 15px/1 var(--body);
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, transform .15s;
+}
+.btn:hover { border-color: var(--accent); text-decoration: none; }
+.btn:active { transform: translateY(1px); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.btn.primary:hover { background: #95c2ff; border-color: #95c2ff; }
+
+/* Photo */
+.photo {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 360px);
+  justify-self: end;
+  margin-right: 16px;
+  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, .24));
+}
+.photo::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 18px -16px -16px 18px;
+  border: 1px solid rgba(120, 178, 255, .5);
+  border-radius: 48% 48% 24px 24px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(120, 178, 255, .2), transparent 34%),
+    linear-gradient(145deg, rgba(120, 178, 255, .08), rgba(20, 26, 36, .5));
+  pointer-events: none;
+}
+.photo img {
+  position: relative;
+  width: 100%;
+  height: clamp(340px, 42vw, 450px);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 80%;
+  border-radius: 48% 48% 22px 22px;
+  border: 1px solid rgba(232, 235, 241, .14);
+  background: #f7f8fa;
+  box-shadow: inset 0 0 0 8px rgba(255, 255, 255, .1);
+}
+.tag {
+  position: absolute;
+  left: -32px;
+  bottom: 28px;
+  padding: 12px 16px;
+  background: rgba(20, 26, 36, .94);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  font: 400 12.5px/1.4 var(--mono);
+  color: var(--muted);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.tag b { display: block; color: var(--fg); font-weight: 500; font-size: 13px; }
+
+/* ============================================================
+   Stats — grid with 1px gaps showing the line colour as dividers
+   ============================================================ */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.stats > div {
+  background: var(--surface);
+  padding: 24px;
+  min-width: 0;
+}
+.stats b {
+  display: block;
+  font: 700 clamp(22px, 3vw, 28px)/1.1 var(--display);
+  letter-spacing: -.02em;
+  overflow-wrap: anywhere;
+}
+.stats span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font: 400 12.5px/1.4 var(--mono);
+}
+
+/* ============================================================
+   Sections
+   ============================================================ */
+.section { padding-block: var(--section-y) 0; }
+
+.kicker {
+  font: 500 12.5px var(--mono);
+  color: var(--accent);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font: 700 clamp(28px, 4.2vw, 40px)/1.1 var(--display);
+  letter-spacing: -.025em;
+  margin: 0 0 36px;
+  text-wrap: balance;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(28px, 5vw, 48px);
+}
+.about p { margin: 0 0 14px; color: var(--muted); }
+.about strong { color: var(--fg); font-weight: 500; }
+
+.edu {
+  align-self: start;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.edu h3 { margin: 0 0 4px; font: 700 20px/1.25 var(--display); }
+.edu .sub { color: var(--muted); font: 400 13px var(--mono); }
+.edu ul {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+}
+.edu li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.edu li > span:first-child { color: var(--muted); font: 400 13px var(--mono); }
+.edu li > span:last-child { overflow-wrap: anywhere; text-align: right; }
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+.group {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-width: 0;
+}
+.group h3 {
+  margin: 0 0 16px;
+  font: 500 12.5px var(--mono);
+  color: var(--accent);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-2);
+  font-size: 14.5px;
+}
+
+/* Projects */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+.proj {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  transition: border-color .2s, background .2s, transform .2s, box-shadow .2s;
+}
+.proj:hover {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--accent-soft), var(--surface) 60%);
+  text-decoration: none;
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .18);
+}
+.proj .top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 12.5px var(--mono);
+  color: var(--muted);
+}
+.lg i {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--c, var(--accent));
+}
+.arrow {
+  color: var(--muted);
+  font-size: 18px;
+  transition: transform .15s, color .15s;
+}
+.proj:hover .arrow { color: var(--accent); transform: translate(3px, -3px); }
+.proj h3 {
+  margin: 0;
+  font: 700 20px/1.25 var(--display);
+  letter-spacing: -.015em;
+  overflow-wrap: anywhere;
+}
+.proj p { margin: 0; color: var(--muted); font-size: 15px; flex: 1; }
+.more { margin-top: 24px; }
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent-soft), var(--surface) 55%);
+}
+.contact h2 { margin-bottom: 12px; }
+.contact p { margin: 0; color: var(--muted); }
+.mail {
+  display: block;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: 500 15px/1.4 var(--mono);
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Footer */
+footer {
+  margin-top: var(--section-y);
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 400 13px var(--mono);
+}
+footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, .72fr);
+    gap: clamp(28px, 5vw, 48px);
+    min-height: 0;
+  }
+  .photo { justify-self: center; margin-right: 12px; width: min(100%, 300px); }
+  .about, .contact { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 42px;
+    padding-block: 48px 44px;
+  }
+  .photo { order: 2; width: min(78%, 300px); }
+  .tag { left: -16px; }
+  .nav-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding-block: 10px;
+    row-gap: 10px;
+  }
+  .links {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    gap: 20px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .links::-webkit-scrollbar { display: none; }
+  .links a { white-space: nowrap; }
+  .cta .btn { flex: 1 1 auto; }
+  .stats > div { padding: 18px; }
+  .tag { left: 8px; }
+}
+
+@media (max-width: 420px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo { width: min(84%, 280px); }
+  .tag { left: -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  body::before { animation: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <div class="logo"><b>~/</b>fanilo<b>Tech</b></div>
+
+    <nav class="links" aria-label="Navigation principale">
+      <a href="#about"    data-fr="À propos"    data-en="About">À propos</a>
+      <a href="#skills"   data-fr="Compétences" data-en="Skills">Compétences</a>
+      <a href="#projects" data-fr="Projets"     data-en="Projects">Projets</a>
+      <a href="#contact"  data-fr="Contact"     data-en="Contact">Contact</a>
+    </nav>
+
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button id="b-fr" type="button" aria-pressed="true">FR</button>
+      <button id="b-en" type="button" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-copy">
+      <span class="badge">
+        <i aria-hidden="true"></i>
+        <span data-fr="Étudiant en M1 · Madagascar" data-en="M1 student · Madagascar">Étudiant en M1 · Madagascar</span>
+      </span>
+
+      <h1>
+        <span class="first">Hery Fanilo</span>
+        <span class="last">ANDRIAMIALY</span>
+      </h1>
+
+      <p class="role" data-fr="Développeur Full-Stack &amp; Ingénieur DevOps" data-en="Full-Stack Developer &amp; DevOps Engineer">Développeur Full-Stack &amp; Ingénieur DevOps</p>
+
+      <p class="lede"
+         data-fr="Je conçois des applications web complètes et j'automatise leur déploiement, du code jusqu'au serveur."
+         data-en="I build complete web applications and automate their deployment, from code to server.">
+        Je conçois des applications web complètes et j'automatise leur déploiement, du code jusqu'au serveur.
+      </p>
+
+      <div class="cta">
+        <a class="btn primary" href="#projects" data-fr="Voir mes projets" data-en="See my projects">Voir mes projets</a>
+        <a class="btn" href="https://github.com/faniloTech-fa" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (nouvelle fenêtre)</span></a>
+        <a class="btn" href="#contact" data-fr="Me contacter" data-en="Get in touch">Me contacter</a>
+      </div>
+    </div>
+
+    <figure class="photo" style="margin-block:0">
+      <img src="photo.jpg" width="640" height="853" alt="Portrait de Hery Fanilo Andriamialy" data-alt-fr="Portrait de Hery Fanilo Andriamialy" data-alt-en="Portrait of Hery Fanilo Andriamialy" loading="eager" decoding="async">
+      <figcaption class="tag">
+        <b>M1 · ENI</b>
+        <span data-fr="Informatique Générale" data-en="General Computer Science">Informatique Générale</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats" role="list">
+    <div role="listitem"><b>7</b><span data-fr="dépôts GitHub" data-en="GitHub repositories">dépôts GitHub</span></div>
+    <div role="listitem"><b>11</b><span data-fr="technologies" data-en="technologies">technologies</span></div>
+    <div role="listitem"><b>FR · EN</b><span data-fr="langues du site" data-en="site languages">langues du site</span></div>
+    <div role="listitem"><b>M1</b><span>ENI, Madagascar</span></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="kicker" data-fr="À propos" data-en="About">À propos</div>
+    <h2 id="about-title" data-fr="Du code à la mise en production" data-en="From code to production">Du code à la mise en production</h2>
+
+    <div class="about">
+      <div>
+        <p data-fr="Je suis actuellement en <strong>M1 Informatique Générale à l'ENI</strong>. Mon travail va du développement web full-stack à l'infrastructure : conteneurs, Linux, réseaux et pipelines CI/CD."
+           data-en="I am currently in my <strong>first year of the Master's in General Computer Science at ENI</strong>. My work spans full-stack web development and infrastructure: containers, Linux, networking and CI/CD pipelines.">
+          Je suis actuellement en <strong>M1 Informatique Générale à l'ENI</strong>. Mon travail va du développement web full-stack à l'infrastructure : conteneurs, Linux, réseaux et pipelines CI/CD.
+        </p>
+        <p data-fr="Mes projets universitaires et personnels sont publiés sur GitHub."
+           data-en="My university and personal projects are published on GitHub.">
+          Mes projets universitaires et personnels sont publiés sur GitHub.
+        </p>
+      </div>
+
+      <aside class="edu" aria-label="Formation">
+        <h3 data-fr="M1 Informatique Générale" data-en="M1 General Computer Science">M1 Informatique Générale</h3>
+        <div class="sub">ENI · Madagascar</div>
+        <ul>
+          <li><span data-fr="Localisation" data-en="Location">Localisation</span><span>Madagascar</span></li>
+          <li><span data-fr="Profil" data-en="Profile">Profil</span><span>Full-Stack · DevOps</span></li>
+          <li><span>GitHub</span><span><a href="https://github.com/faniloTech-fa" target="_blank" rel="noopener noreferrer">faniloTech-fa</a></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="kicker" data-fr="Compétences" data-en="Skills">Compétences</div>
+    <h2 id="skills-title" data-fr="Ma boîte à outils" data-en="My toolbox">Ma boîte à outils</h2>
+
+    <div class="skills">
+      <article class="group">
+        <h3>Frontend</h3>
+        <ul class="chips" style="list-style:none;margin:0;padding:0">
+          <li class="chip">React</li>
+          <li class="chip">Next.js</li>
+        </ul>
+      </article>
+      <article class="group">
+        <h3>Backend</h3>
+        <ul class="chips" style="list-style:none;margin:0;padding:0">
+          <li class="chip">Node.js</li>
+          <li class="chip">PHP</li>
+          <li class="chip">Laravel</li>
+          <li class="chip">Python</li>
+        </ul>
+      </article>
+      <article class="group">
+        <h3>DevOps</h3>
+        <ul class="chips" style="list-style:none;margin:0;padding:0">
+          <li class="chip">Docker</li>
+          <li class="chip">Linux</li>
+          <li class="chip">Git</li>
+          <li class="chip">CI/CD</li>
+          <li class="chip">Networking</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section" aria-labelledby="projects-title">
+    <div class="kicker" data-fr="Projets" data-en="Projects">Projets</div>
+    <h2 id="projects-title" data-fr="Sélection de dépôts GitHub" data-en="Selected GitHub repositories">Sélection de dépôts GitHub</h2>
+
+    <div class="projects">
+      <a class="proj" href="https://github.com/faniloTech-fa/Reseaux-de-Petrie-M1" target="_blank" rel="noopener noreferrer">
+        <div class="top"><span class="lg" style="--c:#f1e05a"><i aria-hidden="true"></i>JavaScript</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>Reseaux-de-Petrie-M1</h3>
+        <p data-fr="Projet web M1 : réseau de Petri pour un système d'entretien de véhicules."
+           data-en="M1 web project: a Petri net modelling a vehicle maintenance system.">Projet web M1 : réseau de Petri pour un système d'entretien de véhicules.</p>
+      </a>
+
+      <a class="proj" href="https://github.com/faniloTech-fa/Planificateur-Trajet" target="_blank" rel="noopener noreferrer">
+        <div class="top"><span class="lg" style="--c:#f1e05a"><i aria-hidden="true"></i>JavaScript</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>Planificateur-Trajet</h3>
+        <p data-fr="Réduire la pollution liée aux voyages grâce au choix du trajet."
+           data-en="Cut travel pollution by choosing a better route.">Réduire la pollution liée aux voyages grâce au choix du trajet.</p>
+      </a>
+
+      <a class="proj" href="https://github.com/faniloTech-fa/Gestion-de-Devise-bancaire" target="_blank" rel="noopener noreferrer">
+        <div class="top"><span class="lg" style="--c:#f1e05a"><i aria-hidden="true"></i>JavaScript</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>Gestion-de-Devise-bancaire</h3>
+        <p data-fr="Application web de gestion de devises bancaires."
+           data-en="Web application for managing bank currencies.">Application web de gestion de devises bancaires.</p>
+      </a>
+
+      <a class="proj" href="https://github.com/faniloTech-fa/Cour-Supr-me" target="_blank" rel="noopener noreferrer">
+        <div class="top"><span class="lg" style="--c:#f1e05a"><i aria-hidden="true"></i>JavaScript</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>Cour-Supr-me</h3>
+        <p data-fr="Projet autour de la cour suprême."
+           data-en="A project about the supreme court.">Projet autour de la cour suprême.</p>
+      </a>
+
+      <a class="proj" href="https://github.com/faniloTech-fa/GestionSalleDeClasse" target="_blank" rel="noopener noreferrer">
+        <div class="top"><span class="lg" style="--c:#e08a4b"><i aria-hidden="true"></i>Java</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>GestionSalleDeClasse</h3>
+        <p data-fr="Application de gestion de salles de classe."
+           data-en="Classroom management application.">Application de gestion de salles de classe.</p>
+      </a>
+
+      <a class="proj" href="https://github.com/faniloTech-fa/DistributionRM" target="_blank" rel="noopener noreferrer">
+        <div class="top"><span class="lg" style="--c:#8f99ab"><i aria-hidden="true"></i>Releases</span><span class="arrow" aria-hidden="true">↗</span></div>
+        <h3>DistributionRM</h3>
+        <p data-fr="Dépôt de distribution des releases de l'application RM."
+           data-en="Repository for distributing releases of the RM application.">Dépôt de distribution des releases de l'application RM.</p>
+      </a>
+    </div>
+
+    <div class="more">
+      <a class="btn" href="https://github.com/faniloTech-fa?tab=repositories" target="_blank" rel="noopener noreferrer">
+        <span data-fr="Tous les dépôts" data-en="All repositories">Tous les dépôts</span> <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="contact">
+      <div>
+        <h2 id="contact-title" data-fr="Travaillons ensemble" data-en="Let's work together">Travaillons ensemble</h2>
+        <p data-fr="Un projet web, un déploiement à automatiser, un stage ? Écrivez-moi."
+           data-en="A web project, a deployment to automate, an internship? Write to me.">Un projet web, un déploiement à automatiser, un stage ? Écrivez-moi.</p>
+      </div>
+      <div>
+        <a class="mail" id="mail" href="mailto:heryfanilo1212@gmail.com">heryfanilo1212@gmail.com</a>
+        <div class="row">
+          <button class="btn primary" id="copy" type="button"
+                  data-fr="Copier l'adresse" data-en="Copy address">Copier l'adresse</button>
+          <a class="btn" href="https://github.com/faniloTech-fa" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="sr-only" id="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 Hery Fanilo ANDRIAMIALY</span>
+    <span>Madagascar</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var TITLES = {
+    fr: "Hery Fanilo Andriamialy — Full-Stack & DevOps",
+    en: "Hery Fanilo Andriamialy — Full-Stack & DevOps"
+  };
+
+  var html = document.documentElement;
+  var btnFr = document.getElementById("b-fr");
+  var btnEn = document.getElementById("b-en");
+  var copyBtn = document.getElementById("copy");
+  var status = document.getElementById("copy-status");
+  var mail = "heryfanilo1212@gmail.com";
+  var lang = "fr";
+
+  // Initial language: saved choice, else browser language, else French.
+  try {
+    var saved = localStorage.getItem("lang");
+    if (saved === "fr" || saved === "en") {
+      lang = saved;
+    } else if ((navigator.language || "").slice(0, 2).toLowerCase() === "en") {
+      lang = "en";
+    }
+  } catch (e) { /* storage unavailable: keep default */ }
+
+  function apply(l) {
+    lang = l;
+    html.lang = l;
+    document.title = TITLES[l];
+
+    document.querySelectorAll("[data-fr]").forEach(function (el) {
+      el.innerHTML = el.getAttribute("data-" + l);
+    });
+    document.querySelectorAll("[data-alt-" + l + "]").forEach(function (el) {
+      el.setAttribute("alt", el.getAttribute("data-alt-" + l));
+    });
+
+    btnFr.setAttribute("aria-pressed", String(l === "fr"));
+    btnEn.setAttribute("aria-pressed", String(l === "en"));
+
+    // Keep the copy button's state in sync with the active language.
+    if (copyBtn.dataset.copied !== "1") {
+      copyBtn.textContent = copyBtn.getAttribute("data-" + l);
+    }
+
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+
+  btnFr.addEventListener("click", function () { apply("fr"); });
+  btnEn.addEventListener("click", function () { apply("en"); });
+
+  copyBtn.addEventListener("click", function () {
+    var msgOk = lang === "fr" ? "Copié ✓" : "Copied ✓";
+    var msgErr = lang === "fr" ? "Copie impossible — adresse sélectionnée" : "Copy failed — address selected";
+
+    function selectMail() {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById("mail"));
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    function feedback(text) {
+      copyBtn.dataset.copied = "1";
+      copyBtn.textContent = text;
+      status.textContent = text;
+      setTimeout(function () {
+        copyBtn.dataset.copied = "";
+        copyBtn.textContent = copyBtn.getAttribute("data-" + lang);
+        status.textContent = "";
+      }, 1800);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mail).then(
+        function () { feedback(msgOk); },
+        function () { selectMail(); feedback(msgErr); }
+      );
+    } else {
+      selectMail();
+      feedback(msgErr);
+    }
+  });
+
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>
